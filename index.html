@@ -36,7 +36,7 @@ nav b{font:400 22px/1 var(--d);color:var(--deep);margin-right:auto;padding-top:6
 .say{align-self:center;padding-block:40px;position:relative;z-index:2}
 .hi{font-size:clamp(24px,3.4vw,40px);font-weight:400;display:flex;align-items:center;gap:.35em}
 #name{border:2px solid #fff;padding:0 .3em;font-weight:700;cursor:grab;position:relative;touch-action:none;user-select:none}
-#name::before,#name::after{content:"";position:absolute;width:9px;height:9px;background:#fff;left:-6px;top:-6px;box-shadow:0 calc(var(--h,1.5em) + 2px) #fff}#name::after{left:auto;right:-6px}
+#name::before{content:"";position:absolute;inset:-6px;pointer-events:none;--k:linear-gradient(#fff,#fff);background:var(--k) 0 0,var(--k) 100% 0,var(--k) 0 100%,var(--k) 100% 100%;background-size:10px 10px;background-repeat:no-repeat}
 h1{margin:.26em 0 0;font:400 clamp(44px,8.6vw,104px)/1 var(--d);display:flex;align-items:baseline}h1 i{font:400 2.3em/.75 var(--s);margin-right:-.06em}
 .say p{max-width:46ch;font-size:19px;margin:14px 0 24px}.row{display:flex;flex-wrap:wrap;gap:12px}
 .stick{position:absolute;z-index:3;cursor:grab;touch-action:none;filter:drop-shadow(0 6px 8px #7a114055)}.stick:active,#name:active{cursor:grabbing}
@@ -83,6 +83,12 @@ h1{margin:.26em 0 0;font:400 clamp(44px,8.6vw,104px)/1 var(--d);display:flex;ali
 .cv .im img{box-shadow:7px 7px 0 -1px #fff,8px 8px 0 #f3b9d3,14px 14px 0 -1px #fff,15px 15px 0 #f3b9d3,0 22px 36px #5a0b3666}.rl .im{position:relative}.rl .im::after{content:"";position:absolute;left:50%;top:50%;width:58px;height:58px;margin:-29px;border-radius:50%;background:#fff url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath fill='%23b3195f' d='M8 5v14l11-7z'/%3E%3C/svg%3E") center/32px no-repeat}#dw[hidden]{display:none}.im.fo{transform:rotateY(-90deg);transition:transform .16s ease-in}.im.fi{transform:rotateY(90deg)}.im.bk{transition:transform .2s ease-out}
 .pg{display:flex;align-items:center;justify-content:space-between;margin-top:20px;color:#fff;font-weight:600;font-size:15px}.pg button,.dots button.a{width:44px;height:44px;border-radius:50%;border:0;background:#fff;color:var(--deep);font-size:19px;line-height:1}
 #wall.few{grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 60px;max-width:980px;margin:auto}#wall.few .fl{margin-top:0}.cv:hover i,.cv:focus-within i{animation-play-state:paused}
+.ps{position:relative}.ps .vp,#ds.pan{overflow-x:auto;scrollbar-width:none;cursor:grab;user-select:none}.ps .vp::-webkit-scrollbar{display:none}.ps .vp{border-radius:18px;box-shadow:0 22px 40px #5a0b3666}.ps .vp:active{cursor:grabbing}.ps .vp img{display:block;height:clamp(330px,44vw,520px);width:auto;max-width:none}
+.ps .ph{display:flex;align-items:center;gap:14px;margin-bottom:14px}.ps h3{font:400 26px/1.2 var(--d);margin-right:auto}.ps .ph button{width:46px;height:46px;border-radius:50%;border:0;background:#fff;color:var(--deep);font-size:19px}.ps .br{height:5px;border-radius:9px;background:#ffffff55;margin-top:14px;overflow:hidden}.ps .br b{display:block;height:100%;width:30%;background:#fff;border-radius:9px}
+#wall.strips{display:grid;grid-template-columns:minmax(0,1fr);gap:52px}
+.fl.pw .im{aspect-ratio:8/5;overflow:hidden;border-radius:14px;box-shadow:0 18px 34px #5a0b3666;transform:rotate(var(--r))}.fl.pw .im img,.fl.pw:hover .im img{height:100%;width:auto;max-width:none;border-radius:0;box-shadow:none;transform:none;animation:pan 16s ease-in-out infinite alternate}.fl.pw:hover .im img{animation-play-state:paused}
+@keyframes pan{0%,6%{transform:translateX(0)}94%,100%{transform:translateX(-60%)}}@media(prefers-reduced-motion:reduce){.fl.pw .im img{animation:none}}
+#ds.pan{scroll-snap-type:none;display:block}#ds.pan img{display:block;height:min(56dvh,520px);width:auto;max-width:none;max-height:none;margin:0}.dl.wide{grid-template-columns:minmax(0,1fr)}
 #ds{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:14px;scrollbar-width:none}#ds img{flex:0 0 100%;scroll-snap-align:start;border-radius:0;max-height:none}#ds[hidden],#di[hidden],#dd[hidden]{display:none}
 #dd{display:flex;align-items:center;gap:12px;margin:0 0 18px;font-weight:600}#dd button{width:46px;height:46px;border-radius:50%;border:0;background:var(--deep);color:#fff;font-size:19px}
 .fl.w{grid-column:span 2}.fl img[src="m2.webp"]{box-shadow:none}.fl:nth-child(3n+2){margin-top:46px}.fl:nth-child(4n+3){margin-top:-22px}
@@ -130,7 +136,7 @@ dialog{border:0;border-radius:24px;padding:20px;width:min(860px,94vw);max-height
 </style>
 <section id="experience" class="band"><div class="in"><h2><span lang="en">Experience <i>and</i> awards</span><span lang="id">Pengalaman <i>dan</i> prestasi</span></h2><div class="tabs" id="ef"></div><div id="exp"></div></div></section>
 <section id="research" class="band" style="background:var(--ink);color:#fff"><div class="in bl"><h2 style="color:#ffb3d6"><span lang="en">The physics side</span><span lang="id">Sisi fisikanya</span></h2><div>
-<p><span lang="en"><b>Research intern at BRIN, 2026 to present.</b> The project is still at an early stage. I'm learning how quantum optimization can be applied to stock portfolios, with semiconductor stocks as the case study.</span><span lang="id"><b>Peneliti magang di BRIN, 2026 sampai sekarang.</b> Proyeknya masih tahap awal. Aku sedang belajar bagaimana optimasi kuantum bisa dipakai untuk portofolio saham, dengan studi kasus saham semikonduktor.</span></p>
+<p><span lang="en"><b>Research intern at the National Research and Innovation Agency (BRIN), 2026 to present.</b> The project is still at an early stage. I'm learning how quantum optimization can be applied to stock portfolios, with semiconductor stocks as the case study.</span><span lang="id"><b>Peneliti magang di Badan Riset dan Inovasi Nasional (BRIN), 2026 sampai sekarang.</b> Proyeknya masih tahap awal. Aku sedang belajar bagaimana optimasi kuantum bisa dipakai untuk portofolio saham, dengan studi kasus saham semikonduktor.</span></p>
 <p><span lang="en">I work in Python and Google Colab. I'd like to continue to a PhD where quantum computing, computational physics and finance meet.</span><span lang="id">Aku mengerjakannya dengan Python dan Google Colab. Aku ingin lanjut S3 di titik temu komputasi kuantum, fisika komputasi, dan keuangan.</span></p></div></div></section>
 <style>
 #contact{text-align:center}#contact h2{font-size:clamp(40px,8vw,84px)}#contact p{font-size:20px;margin:10px 0 26px}#contact .row{justify-content:center}.mail{font-size:clamp(19px,3.4vw,30px);font-weight:600;color:#fff;overflow-wrap:anywhere}
@@ -161,7 +167,7 @@ const F=[
 ['d1','i','Tips cari cuan tambahan','168K views. How students can earn extra money','168 rb tayangan. Cara cari uang tambahan selama kuliah',4,'168K'],
 ['t6','t','Terangin','Terangin Daily Dump','Terangin Daily Dump',6],
 ['c1','c','Cahyan Legend','“Legendary Crunch” product post','Post produk “Legendary Crunch”'],
-['o1','l','Yummy','Carousel template, 5 slides','Template carousel, 5 slide',5],
+['o1','l','Yummy','Seamless carousel template, 5 connected slides','Template carousel nyambung, 5 slide',0],
 ['q1','a','Tugas P1, P2, dan P3','Ansa Debat carousel on what each speaker does','Carousel Ansa Debat soal tugas tiap pembicara',4],
 ['p3','p','Goza Padel Club','“Play hard, swing harder”','“Play hard, swing harder”'],
 ['b1','b','Brosur Hiperkolesterolemia','Trifold health brochure','Brosur kesehatan lipat tiga'],
@@ -213,10 +219,10 @@ const F=[
 ['h5','k','Sejarah Layanan Akselerasi','Accelerated program feed, edited by me','Feed program akselerasi, editanku',3],
 ['h6','k','Filosofi Logo','Accelerated program feed, edited by me','Feed program akselerasi, editanku',2],
 ['h7','k','Tahukah Anda? Apa itu Akselerasi','Accelerated program feed, edited by me','Feed program akselerasi, editanku',2],
-['o2','l','Out of Office','Carousel template, 5 slides','Template carousel, 5 slide',5],
-['o3','l','Campus Diaries','Carousel template, 5 slides','Template carousel, 5 slide',5],
-['o4','l','Rumah','Carousel template, 5 slides','Template carousel, 5 slide',5],
-['o5','l','ZEST','Carousel template, 5 slides','Template carousel, 5 slide',5],
+['o2','l','Out of Office','Seamless carousel template, 5 connected slides','Template carousel nyambung, 5 slide',0],
+['o3','l','Campus Diaries','Seamless carousel template, 5 connected slides','Template carousel nyambung, 5 slide',0],
+['o4','l','Rumah','Seamless carousel template, 5 connected slides','Template carousel nyambung, 5 slide',0],
+['o5','l','ZEST','Seamless carousel template, 5 connected slides','Template carousel nyambung, 5 slide',0],
 ['d2','i','Barang wajib maba pas awal ngekos','63.1K views. A checklist for students moving into their first room','63,1 rb tayangan. Checklist barang buat anak kos baru',6,'63.1K'],
 ['d3','i','Cara jadi asdos/aslab','51.7K views. How to become a teaching or lab assistant','51,7 rb tayangan. Cara daftar jadi asdos atau aslab',4,'51.7K'],
 ['d4','i','Ngerasa salah jurusan padahal masih maba?','21.4K views. What to do before switching majors','21,4 rb tayangan. Yang perlu dilakuin sebelum pindah jurusan',6,'21.4K'],
@@ -224,9 +230,14 @@ const F=[
 ['d6','i','Apa yang harus kita lakukan setelah gagal?','12.4K views. Getting back up after failing','12,4 rb tayangan. Cara bangkit lagi habis gagal',7,'12.4K'],
 ['d7','i','Ngapain sih perempuan sekolah tinggi-tinggi?','10.8K views. On women and higher education, with STYLE Edutrip','10,8 rb tayangan. Soal perempuan dan kuliah tinggi, bareng STYLE Edutrip',7,'10.8K']];
 let list=F,dl=F,cur=0,z=2;const wl=$('wall');
-const pic=(g,k)=>g[0]+(k?'_'+(k+1):'')+'.webp',sl=()=>Math.round($('ds').scrollLeft/$('ds').clientWidth),step=d=>{const m=$('ds').children.length;$('ds').scrollTo({left:(sl()+d+m)%m*$('ds').clientWidth,behavior:'smooth'})};
-$('ds').onscroll=()=>$('sn').textContent=sl()+1+' / '+$('ds').children.length;$('sp').onclick=()=>step(-1);$('sx').onclick=()=>step(1);
-const show=n=>{cur=(n+dl.length)%dl.length;const g=dl[cur];const m=typeof g[5]==='number'?g[5]:0;$('di').hidden=!!m;$('ds').hidden=$('dd').hidden=!m;if(m){$('ds').innerHTML=Array.from({length:m},(_,k)=>`<img src="${pic(g,k)}" alt="${g[2]}, slide ${k+1}">`).join('');$('ds').scrollLeft=0;$('sn').textContent='1 / '+m}else $('di').src=g[0]+'.webp';$('di').alt=g[2]+', '+g[3];$('dt').textContent=g[2];$('dp').innerHTML=t(g[3],g[4]);const id=dl===F||dl===list?g[5]:0;$('dw').hidden=!(id&&!(id>0));if(!$('dw').hidden)$('dw').href='https://www.instagram.com/reel/'+id+'/'};
+const isP=g=>/^o\d/.test(g[0]);
+const drag=v=>{let s=null;v.onpointerdown=e=>{if(e.pointerType==='mouse'){s=[e.clientX,v.scrollLeft];v.setPointerCapture(e.pointerId)}};v.onpointermove=e=>{if(s)v.scrollLeft=s[1]-(e.clientX-s[0])};v.onpointerup=v.onpointercancel=()=>s=null};
+const strips=()=>{wl.innerHTML=list.map(g=>`<div class="ps"><div class="ph"><h3>${g[2]}</h3><button data-d="-1" aria-label="Scroll left">&larr;</button><button data-d="1" aria-label="Scroll right">&rarr;</button></div><div class="vp" tabindex="0" aria-label="${g[2]}"><img src="${g[0]}_p.webp" width="3015" height="754" alt="${g[2]}, ${g[3]}" draggable="false"></div><div class="br"><b></b></div></div>`).join('');
+ wl.querySelectorAll('.ps').forEach(p=>{const v=p.querySelector('.vp'),b=p.querySelector('.br b'),u=()=>{const m=v.scrollWidth-v.clientWidth,w=Math.min(1,v.clientWidth/v.scrollWidth);b.style.width=w*100+'%';b.style.transform=`translateX(${m>0?v.scrollLeft/m*(1/w-1)*100:0}%)`};
+  drag(v);v.onscroll=u;v.querySelector('img').onload=u;u();p.querySelectorAll('.ph button').forEach(x=>x.onclick=()=>v.scrollBy({left:x.dataset.d*v.clientHeight*.8,behavior:'smooth'}))})};
+const pic=(g,k)=>g[0]+(k?'_'+(k+1):'')+'.webp',sl=()=>Math.round($('ds').scrollLeft/$('ds').clientWidth),step=d=>{if($('ds').className){$('ds').scrollBy({left:d*$('ds').clientHeight*.8,behavior:'smooth'});return}const m=$('ds').children.length;$('ds').scrollTo({left:(sl()+d+m)%m*$('ds').clientWidth,behavior:'smooth'})};
+$('ds').onscroll=()=>$('sn').textContent=$('ds').className?'':sl()+1+' / '+$('ds').children.length;$('sp').onclick=()=>step(-1);$('sx').onclick=()=>step(1);
+const show=n=>{cur=(n+dl.length)%dl.length;const g=dl[cur];const m=typeof g[5]==='number'?g[5]:0;const q=isP(g);$('ds').className=q?'pan':'';$('ds').onpointerdown=$('ds').onpointermove=null;if(q)drag($('ds'));document.querySelector('.dl').classList.toggle('wide',q);$('di').hidden=!!m||q;$('ds').hidden=$('dd').hidden=!m&&!q;if(q){$('ds').innerHTML=`<img src="${g[0]}_p.webp" alt="${g[2]}" draggable="false">`;$('ds').scrollLeft=0;$('sn').textContent=''}else if(m){$('ds').innerHTML=Array.from({length:m},(_,k)=>`<img src="${pic(g,k)}" alt="${g[2]}, slide ${k+1}">`).join('');$('ds').scrollLeft=0;$('sn').textContent='1 / '+m}else $('di').src=g[0]+'.webp';$('di').alt=g[2]+', '+g[3];$('dt').textContent=g[2];$('dp').innerHTML=t(g[3],g[4]);const id=dl===F||dl===list?g[5]:0;$('dw').hidden=!(id&&!(id>0));if(!$('dw').hidden)$('dw').href='https://www.instagram.com/reel/'+id+'/'};
 const A=[['','','All','Semua',['All accounts','Semua akun'],['Designs I made, plus campus projects where I led the concept.','Desain buatanku, ditambah proyek kampus yang konsepnya aku pimpin.'],''],
 ['i','','My account','Akun pribadi',['@monicarindra_','@monicarindra_'],['Carousels from my own account, most viewed first. View counts are from my 2026 portfolio.','Carousel dari akunku sendiri, urut dari tayangan terbanyak. Angka tayangan dari portofolio 2026.'],'monicarindra_'],
 ['t','x_t','Terangin','Terangin',['@teranginits','@teranginits'],['Wind-energy startup. I work as media and branding staff.','Startup energi angin. Aku staf media dan branding di sini.'],'teranginits'],
@@ -238,13 +249,13 @@ const A=[['','','All','Semua',['All accounts','Semua akun'],['Designs I made, pl
 ['r','','RDK ITS','RDK ITS',['@rdk.its','@rdk.its'],['Ramadan on campus. Head of the Media Unit, leading branding and marketing, media production, creative design and website development. My part is the concept, revisions and final check.','Ramadan di Kampus. Kepala Unit Media, membawahi branding dan marketing, media production, desain kreatif, dan website development. Bagianku konsep, revisi, dan finalisasi.'],'rdk.its'],
 ['j','','J-Fest 37','J-Fest 37',['@jfest.37','@jfest.37'],['JMMI Festival. Head of the Media Division, leading branding, media production and creative design. My part was the concept, revisions and final check.','JMMI Festival. Kepala Divisi Media, membawahi subdivisi branding, media production, dan desain kreatif. Bagianku konsep, revisi, dan finalisasi.'],'jfest.37'],
 ['k','','Akselerasi','Akselerasi',['@akselerasi.maxist','@akselerasi.maxist'],['Accelerated program at MAN 2 Kota Probolinggo. Edited by me.','Layanan akselerasi MAN 2 Kota Probolinggo. Editanku.'],'akselerasi.maxist'],
-['l','','Carousel templates','Template carousel',['@arindrawwr','@arindrawwr'],['Ready-to-edit Canva carousel templates I design. Five of my 25 sets; the photos are placeholders.','Template carousel Canva siap edit buatanku. Lima dari 25 set; fotonya cuma contoh.'],'https://lynk.id/arindrawwr'],
+['l','','Carousel templates','Template carousel',['@arindrawwr','@arindrawwr'],['Ready-to-edit Canva carousel templates I design. Every set is one long picture, so drag it sideways. Five of my 25 sets; the photos are placeholders.','Template carousel Canva siap edit buatanku. Tiap set itu satu gambar panjang yang nyambung, jadi tinggal digeser. Lima dari 25 set; fotonya cuma contoh.'],'https://lynk.id/arindrawwr'],
 ['b','x_b','Brochures','Brosur',['Brochures and flyers','Brosur dan flyer'],['Print work: health trifolds and a business flyer.','Karya cetak: brosur kesehatan lipat tiga dan flyer bisnis.'],'']];
 tabs('gf',A.map(a=>[a[0],a[2],a[3]]),k=>{const c=A.find(a=>a[0]===k);
  $('acc').innerHTML=`<div><h3>${t(...c[4])}</h3>${t(...c[5])}</div>${c[6]?`<a target="_blank" rel="noopener" href="${c[6].startsWith('http')?c[6]:'https://www.instagram.com/'+c[6]+'/'}">${c[6].startsWith('http')?t('Get the templates on lynk.id','Beli templatenya di lynk.id'):t('Open on Instagram','Buka di Instagram')}</a>`:''}`;
  list=k?F.filter(g=>g[1]===k):F.slice(0,17);
- wl.className=k&&k!=='b'?'few':'';
- wl.innerHTML=list.map((g,n)=>`<div class="fl${/^(b[1-4]|m1|h4)/.test(g[0])?' w':''}${g[5]>0?' cv':''}${g[5]&&!(g[5]>0)?' rl':''}" data-n="${n}" style="--r:${g[5]>0&&k?0:[-5,3,-2,6,-3,4,-6][n%7]}deg;--t:${2.6+n%5*.5}s;--dl:-${n*.7}s"><i><button class="im" aria-label="${g[2]}, ${g[3]}"><img src="${g[0]}.webp" alt="" draggable="false"></button>${g[6]?`<em class="vb">${t(g[6]+' views',rb(g[6])+' tayangan')}</em>`:''}${g[5]>0?`<span class="pg"><button data-d="-1" aria-label="Previous slide">&larr;</button><span>1 / ${g[5]}</span><button data-d="1" aria-label="Next slide">&rarr;</button></span>`:''}</i></div>`).join('');
+ wl.className=k==='l'?'strips':k&&k!=='b'?'few':'';if(k==='l'){strips();return}
+ wl.innerHTML=list.map((g,n)=>`<div class="fl${/^(b[1-4]|m1|h4)/.test(g[0])||isP(g)?' w':''}${isP(g)?' pw':''}${g[5]>0?' cv':''}${g[5]&&!(g[5]>0)?' rl':''}" data-n="${n}" style="--r:${g[5]>0&&k?0:[-5,3,-2,6,-3,4,-6][n%7]}deg;--t:${2.6+n%5*.5}s;--dl:-${n*.7}s"><i><button class="im" aria-label="${g[2]}, ${g[3]}"><img src="${g[0]}${isP(g)?'_p':''}.webp" alt="" draggable="false"></button>${g[6]?`<em class="vb">${t(g[6]+' views',rb(g[6])+' tayangan')}</em>`:''}${g[5]>0?`<span class="pg"><button data-d="-1" aria-label="Previous slide">&larr;</button><span>1 / ${g[5]}</span><button data-d="1" aria-label="Next slide">&rarr;</button></span>`:''}</i></div>`).join('');
  wl.querySelectorAll('.fl').forEach(el=>{let x=0,y=0,s=null,mv=false,at=0,busy=false;const g=list[+el.dataset.n],im=el.querySelector('.im');
   const flip=d=>{if(busy)return;busy=true;at=(at+d+g[5])%g[5];const nx=new Image();nx.src=pic(g,at);im.className='im fo';
    setTimeout(()=>{im.firstChild.src=nx.src;el.querySelector('.pg span').textContent=at+1+' / '+g[5];im.className='im fi';im.offsetWidth;im.className='im bk';setTimeout(()=>busy=false,200)},170)};
@@ -285,8 +296,10 @@ tabs('rf',[['ig','Instagram','Instagram'],['tt','TikTok','TikTok']],k=>{const r=
 const now=['now','kini'],X=[
 ['c','2025–',now,'Media and Branding Staff','Staf Media dan Branding','PT Terangin Terang Sedunia'],
 ['c','2025–2026',0,'BRILiaN Student Ambassador','BRILiaN Student Ambassador','Bank BRI'],
+['c','2026',0,'Brand collaborations and endorsements','Kolaborasi dan endorse brand','Ruangguru Privat, style.edutrip, twostrap.id, photomatics.id, kostcare.sby, memoji.studio, memorylane.id'],
 ['c','2025–2026',0,'Content creator and campus affiliate','Content creator dan afiliasi kampus','Vidio, Blackbox AI, digitalbrandingsby'],
-['r','2026–',now,'Research Intern (early stage)','Peneliti magang (tahap awal)','BRIN'],
+['r','2026–',now,'Research Intern (early stage)','Peneliti magang (tahap awal)',t('National Research and Innovation Agency (BRIN)','Badan Riset dan Inovasi Nasional (BRIN)')],
+['a','2026',0,'2nd place, Musabaqah Da’i (Islamic public speaking)','Juara 2 Musabaqah Da’i','MTQ ITS 2026'],
 ['a','2025',0,'Karya Salemba Empat Scholarship','Beasiswa Karya Salemba Empat','KSE'],
 ['a','2024',0,'Bintang Beasiswa, 1 of 80 from 13,000+ applicants','Bintang Beasiswa, 1 dari 80 dari 13.000+ pendaftar','Glow &amp; Lovely, Batch 8'],
 ['a','2024',0,'2nd place, National Scientific Essay','Juara 2 Esai Ilmiah Nasional','Indonesian Corrosion Week, ITS'],
