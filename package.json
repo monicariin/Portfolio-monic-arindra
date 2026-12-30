@@ -1,0 +1,35 @@
+{
+  "name": "portfolio-monic-arindra",
+  "version": "1.0.0",
+  "description": "link = https://monicariin.github.io/Portfolio-monic-arindra/\r test",
+  "main": "index.js",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "lint": "next lint"
+  },
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/monicariin/Portfolio-monic-arindra.git"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "bugs": {
+    "url": "https://github.com/monicariin/Portfolio-monic-arindra/issues"
+  },
+  "homepage": "https://github.com/monicariin/Portfolio-monic-arindra#readme",
+  "dependencies": {
+    "framer-motion": "^15.0.4",
+    "next": "^16.5.3",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
+  },
+  "devDependencies": {
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "typescript": "^7.1.2"
+  }
+}
